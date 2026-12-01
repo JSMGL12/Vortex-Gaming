@@ -1,0 +1,560 @@
+/* =========================================================
+   Vortex Gaming · estilos propios
+   Bootstrap 5.3 pone la base (modo oscuro con data-bs-theme="dark"
+   en index.html). Aquí solo van los colores de marca y lo propio de Vortex.
+   ========================================================= */
+
+/* ---------- 1. Colores de marca (sacados del logo) ---------- */
+:root {
+  --vortex-fondo: #05050f; /* fondo de la página */
+  --vortex-panel: #11112a; /* tarjetas, paneles, formularios, tablas */
+  --vortex-borde: #26264a;
+  --vortex-texto: #eceef8; /* blanco plateado */
+  --vortex-texto-suave: #a3a6c4;
+  --vortex-cabecera: #0a0a1f;
+
+  --vortex-morado: #7b2ff7; /* fondos de botones (con texto blanco) */
+  --vortex-morado-claro: #b18cff; /* texto o enlaces morados sobre oscuro */
+  --vortex-azul: #4d5bff;
+  --vortex-azul-claro: #8f9bff;
+  --vortex-verde: #b4f04a; /* acento: foco, activo, bordes destacados */
+  --vortex-verde-oscuro: #142000; /* texto sobre fondo verde */
+
+  --brillo-verde: 0 0 8px rgba(180, 240, 74, 0.6);
+  --brillo-morado: 0 0 10px rgba(123, 47, 247, 0.5);
+}
+
+/* ---------- 2. Variables de Bootstrap en modo oscuro ---------- */
+/* Va después de bootstrap.min.css (ver main.jsx), así que estas ganan. */
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--vortex-fondo);
+  --bs-body-bg-rgb: 5, 5, 15;
+  --bs-body-color: var(--vortex-texto);
+  --bs-body-color-rgb: 236, 238, 248;
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: var(--vortex-texto-suave);
+  --bs-secondary-color-rgb: 163, 166, 196;
+  --bs-secondary-bg: var(--vortex-panel);
+  --bs-tertiary-bg: var(--vortex-panel);
+  --bs-border-color: var(--vortex-borde);
+  --bs-heading-color: #ffffff;
+
+  /* Enlaces: morado CLARO para que se lean sobre negro; azul claro al pasar */
+  --bs-link-color: var(--vortex-morado-claro);
+  --bs-link-color-rgb: 177, 140, 255;
+  --bs-link-hover-color: var(--vortex-azul-claro);
+  --bs-link-hover-color-rgb: 143, 155, 255;
+
+  /* Foco de Bootstrap (campos, botones) en verde lima */
+  --bs-focus-ring-color: rgba(180, 240, 74, 0.45);
+}
+
+body {
+  background-color: var(--vortex-fondo);
+  color: var(--vortex-texto);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 3. Botones ---------- */
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--vortex-morado);
+  --bs-btn-border-color: var(--vortex-morado);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #6a22e0;
+  --bs-btn-hover-border-color: #6a22e0;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #5a1bc2;
+  --bs-btn-active-border-color: #5a1bc2;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: var(--vortex-morado);
+  --bs-btn-disabled-border-color: var(--vortex-morado);
+  --bs-btn-focus-shadow-rgb: 180, 240, 74;
+}
+
+.btn-vortex-verde {
+  --bs-btn-color: var(--vortex-verde-oscuro);
+  --bs-btn-bg: var(--vortex-verde);
+  --bs-btn-border-color: var(--vortex-verde);
+  --bs-btn-hover-color: var(--vortex-verde-oscuro);
+  --bs-btn-hover-bg: #c6f772;
+  --bs-btn-hover-border-color: #c6f772;
+  --bs-btn-active-color: var(--vortex-verde-oscuro);
+  --bs-btn-active-bg: #9fd93a;
+  --bs-btn-active-border-color: #9fd93a;
+}
+
+/* ---------- 4. Foco del teclado: siempre visible, en verde lima ---------- */
+:focus-visible {
+  outline: 2px solid var(--vortex-verde);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--vortex-verde);
+  box-shadow: var(--brillo-verde);
+}
+
+/* ---------- 5. Paneles, tarjetas, formularios y tablas ---------- */
+.panel-vortex {
+  background-color: var(--vortex-panel);
+  border: 1px solid var(--vortex-borde);
+  border-radius: 0.5rem;
+}
+
+.card {
+  --bs-card-bg: var(--vortex-panel);
+  --bs-card-border-color: var(--vortex-borde);
+  --bs-card-color: var(--vortex-texto);
+  --bs-card-title-color: #ffffff;
+}
+
+/* Tarjeta gaming: borde verde de 1 px y línea superior morada de 3 px. Sin degradados. */
+.tarjeta-vortex {
+  border: 1px solid var(--vortex-verde);
+  border-top: 3px solid var(--vortex-morado);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tarjeta-vortex:hover,
+.tarjeta-vortex:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--brillo-verde);
+}
+
+/* Tarjetas de espacios más altas: el precio y el botón quedan abajo (mt-auto) */
+.tarjeta-espacio {
+  min-height: 15rem;
+}
+
+/* Hueco de la foto de un PC (arriba de la tarjeta, proporción 16:9 con .ratio de Bootstrap) */
+.imagen-espacio {
+  border-bottom: 1px solid var(--vortex-borde);
+  overflow: hidden;
+  border-top-left-radius: var(--bs-card-inner-border-radius);
+  border-top-right-radius: var(--bs-card-inner-border-radius);
+}
+
+.imagen-espacio img {
+  object-fit: cover; /* la foto llena el hueco sin deformarse */
+}
+
+/* Producto agotado: foto en gris (además del texto "Agotado", para no depender solo del color) */
+.imagen-agotada {
+  filter: grayscale(1) brightness(0.6);
+}
+
+.sin-imagen {
+  background-color: #0b0b20;
+  color: var(--vortex-borde);
+}
+
+/* En ordenador la sala ocupa la fila entera: su imagen es una franja 3:1
+   (en vez de 16:9) para que la tarjeta no sea tan alta */
+@media (min-width: 992px) {
+  .columna-sala .imagen-espacio {
+    --bs-aspect-ratio: 33.333%;
+  }
+}
+
+/* Las salas destacan: nombre y precio un poco más grandes */
+.tarjeta-sala .card-title {
+  font-size: 1.5rem;
+}
+
+.tarjeta-sala .precio-vortex {
+  font-size: 1.5rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--vortex-panel);
+  border-color: var(--vortex-borde);
+  color: var(--vortex-texto);
+}
+
+.form-control::placeholder {
+  color: #7e81a3;
+}
+
+.table {
+  --bs-table-bg: var(--vortex-panel);
+  --bs-table-color: var(--vortex-texto);
+  --bs-table-border-color: var(--vortex-borde);
+  --bs-table-hover-bg: #1a1a3a;
+  --bs-table-hover-color: var(--vortex-texto);
+}
+
+.panel-vortex > .table {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* ---------- 6. Textos de acento ---------- */
+.texto-verde {
+  color: var(--vortex-verde);
+}
+
+.texto-morado {
+  color: var(--vortex-morado-claro);
+}
+
+.texto-amarillo {
+  color: #ffd75e;
+}
+
+/* Carrito: contador en la pestaña, miniaturas y campo de cantidad */
+.contador-carrito {
+  background-color: var(--vortex-verde);
+  color: var(--vortex-verde-oscuro);
+}
+
+.miniatura-carrito {
+  width: 4.5rem;
+  height: 3.4rem;
+  object-fit: cover;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+}
+
+.cantidad-carrito {
+  width: 4.5rem;
+}
+
+/* El resumen del carrito acompaña al hacer scroll (solo en pantallas anchas) */
+@media (min-width: 992px) {
+  .carrito-vortex {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.texto-azul {
+  color: var(--vortex-azul-claro);
+}
+
+.borde-verde {
+  border-color: var(--vortex-verde) !important;
+}
+
+.precio-vortex {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--vortex-verde);
+}
+
+.precio-vortex small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--vortex-texto-suave);
+}
+
+/* Barra de progreso del resumen de tickets */
+.progress {
+  --bs-progress-bg: var(--vortex-borde);
+}
+
+.barra-vortex {
+  background-color: var(--vortex-verde);
+}
+
+/* ---------- Cabecera (navbar) y pie ---------- */
+.navbar-vortex {
+  background-color: var(--vortex-cabecera);
+  border-bottom: 1px solid var(--vortex-morado);
+  --bs-navbar-color: var(--vortex-texto);
+  --bs-navbar-hover-color: var(--vortex-azul-claro);
+  --bs-navbar-active-color: var(--vortex-verde);
+  --bs-navbar-brand-color: #ffffff;
+  --bs-navbar-brand-hover-color: #ffffff;
+}
+
+.logo-navbar {
+  height: 40px;
+  width: auto;
+}
+
+/* Enlace de la página actual: verde lima con subrayado que brilla */
+.navbar-vortex .nav-link.active {
+  color: var(--vortex-verde);
+  text-shadow: var(--brillo-verde);
+  box-shadow: inset 0 -2px 0 var(--vortex-verde);
+}
+
+/* Pestañas de la cuenta (debajo del navbar) */
+.pestanas-vortex {
+  background-color: var(--vortex-panel);
+  border-bottom: 1px solid var(--vortex-borde);
+}
+
+.pestanas-vortex .nav-underline {
+  --bs-nav-link-color: var(--vortex-texto-suave);
+  --bs-nav-link-hover-color: var(--vortex-azul-claro);
+  --bs-nav-underline-link-active-color: var(--vortex-verde);
+  --bs-nav-underline-border-width: 2px;
+  gap: 1.25rem;
+}
+
+.pestanas-vortex .nav-link {
+  padding: 0.75rem 0;
+}
+
+.pestanas-vortex .nav-link.active {
+  border-bottom-color: var(--vortex-verde);
+  text-shadow: var(--brillo-verde);
+}
+
+.etiqueta-rol {
+  background-color: rgba(123, 47, 247, 0.25);
+  color: var(--vortex-morado-claro);
+  border: 1px solid rgba(123, 47, 247, 0.5);
+}
+
+.salto-contenido {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1050;
+  padding: 0.5rem 1rem;
+  background-color: var(--vortex-verde);
+  color: var(--vortex-verde-oscuro);
+  font-weight: 700;
+  border-radius: 0.25rem;
+}
+
+.pie-vortex {
+  background-color: var(--vortex-cabecera);
+  border-top: 1px solid var(--vortex-borde);
+  color: var(--vortex-texto-suave);
+}
+
+/* El <main> recibe el foco al cambiar de página: sin contorno porque no es un control */
+#contenido:focus {
+  outline: none;
+}
+
+.borde-superior-morado {
+  border-top: 3px solid var(--vortex-morado);
+}
+
+/* ---------- Ticket: conversación, historial y diálogo ---------- */
+.texto-multilinea {
+  white-space: pre-wrap; /* respeta los saltos de línea que escribe el usuario */
+  overflow-wrap: anywhere;
+}
+
+.mensaje-vortex {
+  background-color: #17173a;
+  border: 1px solid var(--vortex-borde);
+  border-left: 3px solid var(--vortex-morado);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+/* Respuestas del equipo (agente o admin): borde azul */
+.mensaje-staff {
+  border-left-color: var(--vortex-azul);
+}
+
+.historial-vortex li {
+  border-left: 2px solid var(--vortex-borde);
+  padding: 0 0 0.75rem 0.75rem;
+  position: relative;
+}
+
+.historial-vortex li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0.35rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--vortex-verde);
+}
+
+.dialogo-vortex {
+  background-color: var(--vortex-panel);
+  color: var(--vortex-texto);
+  border: 1px solid var(--vortex-borde);
+  border-top: 3px solid var(--vortex-morado);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  width: min(28rem, calc(100% - 2rem));
+}
+
+.dialogo-vortex::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Elementos inactivos (espacios, categorías) del panel de admin: atenuados */
+.fila-inactiva > td,
+li.fila-inactiva {
+  opacity: 0.7;
+}
+
+.selector-rol {
+  min-width: 9rem;
+}
+
+/* ---------- Reserva: franjas horarias ---------- */
+.rejilla-franjas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.franja-libre {
+  border: 1px solid var(--vortex-verde);
+  color: var(--vortex-verde);
+}
+
+.franja-libre:hover {
+  background-color: rgba(180, 240, 74, 0.12);
+  color: var(--vortex-verde);
+}
+
+/* Botón desactivado: Bootstrap ya baja la opacidad; tachado para no depender solo del color */
+.franja-ocupada {
+  border: 1px solid var(--vortex-borde);
+  color: var(--vortex-texto-suave);
+  text-decoration: line-through;
+}
+
+.franja-elegida {
+  background-color: var(--vortex-verde);
+  border: 1px solid var(--vortex-verde);
+  color: var(--vortex-verde-oscuro);
+  font-weight: 700;
+}
+
+.franja-elegida:hover {
+  background-color: #c6f772;
+  color: var(--vortex-verde-oscuro);
+}
+
+/* ---------- Ayuda: preguntas frecuentes ---------- */
+.pregunta-vortex {
+  padding: 1rem;
+}
+
+.pregunta-vortex summary {
+  cursor: pointer;
+}
+
+.pregunta-vortex[open] {
+  border-color: var(--vortex-morado);
+}
+
+/* ---------- 7. Portada ---------- */
+.logo-portada {
+  max-height: 300px;
+}
+
+/* ---------- 8. Etiquetas: tipo de espacio, estado y prioridad de ticket ---------- */
+/* Fondo translúcido del color y texto claro del mismo color (contraste AA sobre oscuro). */
+.etiqueta-tipo,
+.etiqueta-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.tipo-pc {
+  background-color: rgba(77, 91, 255, 0.2);
+  color: var(--vortex-azul-claro);
+  border-color: rgba(77, 91, 255, 0.45);
+}
+
+.tipo-sala {
+  background-color: rgba(123, 47, 247, 0.2);
+  color: var(--vortex-morado-claro);
+  border-color: rgba(123, 47, 247, 0.45);
+}
+
+.punto-estado {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.estado-abierto {
+  background-color: rgba(123, 47, 247, 0.22);
+  color: #c9adff;
+  border-color: rgba(123, 47, 247, 0.5);
+}
+
+.estado-en_curso {
+  background-color: rgba(77, 91, 255, 0.22);
+  color: #a9b2ff;
+  border-color: rgba(77, 91, 255, 0.5);
+}
+
+.estado-pendiente_cliente {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #ffd75e;
+  border-color: rgba(255, 193, 7, 0.45);
+}
+
+.estado-resuelto {
+  background-color: rgba(180, 240, 74, 0.14);
+  color: var(--vortex-verde);
+  border-color: rgba(180, 240, 74, 0.45);
+}
+
+.estado-cerrado {
+  background-color: rgba(163, 166, 196, 0.15);
+  color: #c4c6dc;
+  border-color: rgba(163, 166, 196, 0.4);
+}
+
+.etiqueta-prioridad {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.etiqueta-prioridad > span {
+  font-weight: 700;
+}
+
+.prioridad-alta {
+  color: #ff8a80;
+}
+
+.prioridad-media {
+  color: #ffd75e;
+}
+
+.prioridad-baja {
+  color: var(--vortex-texto-suave);
+}
+
+/* ---------- 9. Menos movimiento si el sistema lo pide ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-vortex {
+    transition: none;
+  }
+
+  .tarjeta-vortex:hover,
+  .tarjeta-vortex:focus-within {
+    transform: none;
+  }
+}
