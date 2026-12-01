@@ -5,13 +5,6 @@ import { Cargando, ErrorCampo } from "../components/Avisos.jsx";
 import { validarAcceso } from "../services/validation.js";
 import { rutaRetornoSegura } from "../services/session.js";
 
-// Usuarios de prueba que carga el backend (GET /api/usuarios/carga-inicial)
-const usuariosPrueba = [
-  { texto: "Cliente (Rocío)", email: "rocio@vortex.pe", password: "de canela" },
-  { texto: "Agente (Agus)", email: "agus@vortex.pe", password: "chocolate" },
-  { texto: "Admin (Chelo)", email: "chelo@vortex.pe", password: "chocolate" },
-];
-
 // La misma página sirve para /login (modo="login") y /registro (modo="registro").
 export default function PaginaAcceso({ modo }) {
   const registro = modo === "registro";
@@ -84,28 +77,6 @@ export default function PaginaAcceso({ modo }) {
               ? "Tu cuenta se crea como Cliente: podrás reservar, comprar y abrir tickets."
               : "Entra con tu email y tu contraseña."}
           </p>
-
-          {!registro && (
-            <div className="mb-3">
-              <p className="small text-secondary mb-1">Usuarios de prueba:</p>
-              <div className="d-flex flex-wrap gap-2">
-                {usuariosPrueba.map((prueba) => (
-                  <button
-                    key={prueba.email}
-                    type="button"
-                    className="btn btn-outline-secondary btn-sm"
-                    disabled={enviando}
-                    onClick={() => {
-                      setValores((anterior) => ({ ...anterior, email: prueba.email, password: prueba.password }));
-                      setErrores({});
-                    }}
-                  >
-                    {prueba.texto}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           <form ref={refFormulario} onSubmit={enviar} noValidate aria-busy={enviando}>
             {Object.values(errores).some(Boolean) && (
