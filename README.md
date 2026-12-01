@@ -6,9 +6,9 @@ Proyecto trimestral de 2º de DAW.
 
 | | URL |
 |---|---|
-| Web (frontend) | _pendiente de desplegar_ |
-| API (backend) | _pendiente de desplegar_ |
-| Documentación de la API (Swagger) | `<URL del backend>/api-docs` |
+| Web (frontend) | https://vortex-gaming-indol.vercel.app |
+| API (backend) | https://vortex-gaming-nbq3.onrender.com/api |
+| Documentación de la API (Swagger) | https://vortex-gaming-nbq3.onrender.com/api-docs |
 
 ---
 
