@@ -127,8 +127,8 @@ class UsuarioController {
                 }
                 usuario.password = await bcrypt.hash(req.body.password, 10);
             }
-            const result = await usuario.save();
-            return res.status(200).send(result);
+            const result = await usuario.save(); // no devolvemos la contraseña
+            return res.status(200).send({ id: result._id, nombre: result.nombre, email: result.email, rol: result.rol });
         } catch (error){
             console.log(error);
             if (error.name == "CastError"){

@@ -9,6 +9,7 @@ const usuarioSchema = new mongoose.Schema(
             required: [true, 'Email obligatorio'],
             unique: true,
             trim : true,
+            lowercase: true, // se guarda siempre en minusculas para que el login lo encuentre
             match : [/^\S+@\S+\.\S+$/, 'Email no valido'],
         },
         password: { 
