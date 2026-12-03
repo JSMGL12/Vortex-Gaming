@@ -88,6 +88,8 @@ function Reserva({ espacio }) {
   // Datos derivados: precio total y si las horas elegidas están libres
   const inicio = Number(valores.horaInicio);
   const horas = Number(valores.horas);
+  // Duración máxima: 4 h, o lo que quede hasta el cierre (a las 22:00 solo cabe 1 h)
+  const maxHoras = valores.horaInicio === "" ? 4 : Math.min(4, CIERRE - inicio);
   const total = valores.horaInicio === "" ? 0 : espacio.precioHora * horas;
   const horasElegidas = valores.horaInicio === "" ? [] : Array.from({ length: horas }, (_, i) => inicio + i);
   const hayChoque = horasElegidas.some((hora) => franjas.find((f) => f.hora === hora)?.libre === false);
@@ -100,7 +102,12 @@ function Reserva({ espacio }) {
   }
 
   function elegirHora(hora) {
-    setValores((anterior) => ({ ...anterior, horaInicio: String(hora) }));
+    // Si la duración elegida no cabe antes del cierre, se recorta (p. ej. 4 h a las 21:00 → 2 h)
+    setValores((anterior) => ({
+      ...anterior,
+      horaInicio: String(hora),
+      horas: String(Math.min(Number(anterior.horas), CIERRE - hora)),
+    }));
     setErrores((anterior) => ({ ...anterior, horaInicio: "" }));
     setErrorServidor("");
   }
@@ -214,7 +221,7 @@ function Reserva({ espacio }) {
                 aria-invalid={Boolean(errores.horas)}
                 aria-describedby={errores.horas ? "horas-error" : undefined}
               >
-                {[1, 2, 3, 4].map((n) => (
+                {Array.from({ length: maxHoras }, (_, i) => i + 1).map((n) => (
                   <option key={n} value={n}>
                     {n} {n === 1 ? "hora" : "horas"}
                   </option>
@@ -227,7 +234,7 @@ function Reserva({ espacio }) {
               <span>
                 {valores.horaInicio === ""
                   ? "Elige una hora libre"
-                  : `De ${inicio}:00 a ${inicio + horas}:00${inicio + horas > CIERRE ? " (pasa del cierre)" : ""}`}
+                  : `De ${inicio}:00 a ${inicio + horas}:00`}
               </span>
               <strong className="texto-verde">{formatearEuros(total)}</strong>
             </p>

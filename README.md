@@ -127,7 +127,7 @@ Las cargas se pueden repetir: si un dato ya existe, lo actualiza en vez de dupli
 | Cliente | `rocio@vortex.pe` | `de canela` |
 | Cliente | `emma@vortex.pe` | `de canela` |
 
-En la pantalla de **Iniciar sesión** hay botones que rellenan estas credenciales.
+Para entrar, escribe el email y la contraseña en la pantalla de **Iniciar sesión**.
 
 ---
 
